@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Résumé des bases CSS</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:#e5e7eb;
+  line-height:1.6;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.header h1{
+  font-size:32px;
+  color:white;
+}
+
+.header p{
+  color:#cbd5f5;
+  margin-top:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  color:#0f172a;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h2{
+  font-size:18px;
+  margin-bottom:10px;
+  border-left:4px solid #3b82f6;
+  padding-left:8px;
+  color:#1e293b;
+}
+
+.card ul{
+  list-style:none;
+}
+
+.card ul li{
+  font-size:14px;
+  padding:4px 0;
+  font-family: monospace;
+}
+
+.footer{
+  text-align:center;
+  margin-top:40px;
+  font-size:13px;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Résumé des bases du CSS</h1>
+    <p>Cheat Sheet • Débutant • Fondamentaux • Révision rapide</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>Structure CSS</h2>
+      <ul>
+        <li>sélecteur { }</li>
+        <li>propriété: valeur;</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Sélecteurs</h2>
+      <ul>
+        <li>p {}</li>
+        <li>.class {}</li>
+        <li>#id {}</li>
+        <li>* {}</li>
+        <li>div p {}</li>
+        <li>div > p {}</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Couleurs</h2>
+      <ul>
+        <li>color: red;</li>
+        <li>color: #ff0000;</li>
+        <li>color: rgb(255,0,0);</li>
+        <li>color: rgba(0,0,0,0.5);</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Texte & Police</h2>
+      <ul>
+        <li>font-family</li>
+        <li>font-size</li>
+        <li>font-weight</li>
+        <li>text-align</li>
+        <li>line-height</li>
+        <li>letter-spacing</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Box Model</h2>
+      <ul>
+        <li>margin</li>
+        <li>padding</li>
+        <li>border</li>
+        <li>width</li>
+        <li>height</li>
+        <li>box-sizing</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Background</h2>
+      <ul>
+        <li>background</li>
+        <li>background-color</li>
+        <li>background-image</li>
+        <li>background-size</li>
+        <li>background-position</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Display & Position</h2>
+      <ul>
+        <li>display</li>
+        <li>flex</li>
+        <li>grid</li>
+        <li>position</li>
+        <li>relative</li>
+        <li>absolute</li>
+        <li>fixed</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Flexbox</h2>
+      <ul>
+        <li>display: flex</li>
+        <li>justify-content</li>
+        <li>align-items</li>
+        <li>flex-direction</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Effets visuels</h2>
+      <ul>
+        <li>border-radius</li>
+        <li>box-shadow</li>
+        <li>opacity</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Animations</h2>
+      <ul>
+        <li>transition</li>
+        <li>transform</li>
+        <li>scale()</li>
+        <li>translate()</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Interactions</h2>
+      <ul>
+        <li>:hover</li>
+        <li>:active</li>
+        <li>:focus</li>
+        <li>cursor: pointer</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Responsive</h2>
+      <ul>
+        <li>@media</li>
+        <li>max-width</li>
+        <li>min-width</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © Résumé CSS • Apprentissage Web • HTML + CSS only
+  </div>
+
+</div>
+
+</body>
+</html>
