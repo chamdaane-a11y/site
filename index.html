@@ -25,6 +25,9 @@
   --color-text-secondary: #555555;
   --color-border: #E0E0E0;
   --color-hover: #F5F5F5;
+  --color-accent: #FF2D55;
+  --color-gradient-start: #007AFF;
+  --color-gradient-end: #5856D6;
   
   /* Couleurs mode data school (quand carte ouverte) */
   --data-bg: #0A0A0A;
@@ -50,11 +53,13 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.1);
+  --shadow-footer: 0 0 40px rgba(0, 122, 255, 0.15);
   
   /* Bordures */
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
+  --radius-xl: 32px;
 
   /* Transitions */
   --transition-fast: 200ms ease;
@@ -81,6 +86,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   transition: background-color var(--transition-smooth);
 }
 
@@ -88,6 +95,51 @@ body.data-mode {
   background: var(--data-bg);
   color: var(--data-text);
   overflow: hidden;
+}
+
+/* ===== HEADER STYLÉ (ton style original) ===== */
+.header-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 100;
+}
+
+.header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header p {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.main-content {
+  flex: 1;
+  padding: var(--space-xl) 0;
 }
 
 /* ===== OVERLAY (pour carte ouverte) ===== */
@@ -114,7 +166,7 @@ body.data-mode {
 .cards-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-xl);
+  padding: 0 var(--space-xl);
 }
 
 .cards-grid {
@@ -327,49 +379,95 @@ body.data-mode {
   filter: blur(10px);
 }
 
-/* ===== HEADER ===== */
-.header {
+/* ===== FOOTER VOYANT (ton style original) ===== */
+.footer {
   text-align: center;
-  padding: var(--space-xl) var(--space-xl) 0;
-  max-width: 800px;
+  padding: var(--space-xl) var(--space-lg);
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(135deg, 
+    var(--color-gradient-start), 
+    var(--color-gradient-end),
+    #AF52DE);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-footer);
+  margin-top: auto;
+  z-index: 100;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
   margin: 0 auto;
 }
 
-.header h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+.footer-title {
+  font-size: 1.8rem;
+  font-weight: 700;
   margin-bottom: var(--space-sm);
-  background: linear-gradient(90deg, var(--color-primary), #5856D6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.header p {
-  color: var(--color-text-secondary);
+.footer-subtitle {
   font-size: 1.1rem;
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  text-align: center;
-  padding: var(--space-xl);
-  margin-top: var(--space-xl);
-  border-top: 2px solid var(--color-border);
+  opacity: 0.9;
+  margin-bottom: var(--space-lg);
+  font-weight: 300;
 }
 
 .footer-signature {
   font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--color-text-secondary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: white;
+  color: var(--color-gradient-start);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 50px;
+  display: inline-block;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-smooth);
+  margin-top: var(--space-sm);
+  border: 2px solid white;
+}
+
+.footer-signature:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  background: transparent;
+  color: white;
+}
+
+.footer-copyright {
+  margin-top: var(--space-lg);
+  font-size: 0.9rem;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.footer-copyright::before {
+  content: '©';
+  font-size: 1.2rem;
 }
 
 /* ===== ANIMATIONS ===== */
-@keyframes pulse {
-  0% { opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { opacity: 0.5; }
-}
-
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -399,8 +497,16 @@ body.data-mode {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
+  .header {
+    padding: var(--space-lg);
+  }
+  
+  .header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  
   .cards-container {
-    padding: var(--space-md);
+    padding: 0 var(--space-md);
   }
   
   .cards-grid {
@@ -420,6 +526,19 @@ body.data-mode {
   .card-expanded .properties-list {
     grid-template-columns: 1fr;
   }
+  
+  .footer {
+    padding: var(--space-lg) var(--space-md);
+  }
+  
+  .footer-title {
+    font-size: 1.5rem;
+  }
+  
+  .footer-signature {
+    font-size: 1rem;
+    padding: var(--space-sm) var(--space-md);
+  }
 }
 
 @media (max-width: 480px) {
@@ -427,12 +546,24 @@ body.data-mode {
     grid-template-columns: 1fr;
   }
   
-  .header {
+  .header h1 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+  
+  .header p {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+  }
+  
+  .card {
     padding: var(--space-md);
   }
   
-  .header h1 {
-    font-size: 1.8rem;
+  .footer-title {
+    font-size: 1.3rem;
+  }
+  
+  .footer-subtitle {
+    font-size: 1rem;
   }
 }
 </style>
@@ -440,163 +571,176 @@ body.data-mode {
 
 <body>
 
-<div class="header">
-  <h1>Résumé des bases du CSS</h1>
-  <p>Clique sur une carte pour l'ouvrir en mode data school</p>
-</div>
-
-<div class="cards-container">
-  <div class="cards-grid">
-    
-    <!-- Carte 1 -->
-    <div class="card" data-card="1">
-      <h2>Structure CSS</h2>
-      <ul>
-        <li>sélecteur { }</li>
-        <li>propriété: valeur;</li>
-      </ul>
-    </div>
-
-    <!-- Carte 2 -->
-    <div class="card" data-card="2">
-      <h2>Sélecteurs</h2>
-      <ul>
-        <li>p {}</li>
-        <li>.class {}</li>
-        <li>#id {}</li>
-        <li>* {}</li>
-        <li>div p {}</li>
-        <li>div > p {}</li>
-      </ul>
-    </div>
-
-    <!-- Carte 3 -->
-    <div class="card" data-card="3">
-      <h2>Couleurs</h2>
-      <ul>
-        <li>color: red;</li>
-        <li>color: #ff0000;</li>
-        <li>color: rgb(255,0,0);</li>
-        <li>color: rgba(0,0,0,0.5);</li>
-      </ul>
-    </div>
-
-    <!-- Carte 4 -->
-    <div class="card" data-card="4">
-      <h2>Texte & Police</h2>
-      <ul>
-        <li>font-family</li>
-        <li>font-size</li>
-        <li>font-weight</li>
-        <li>text-align</li>
-        <li>line-height</li>
-        <li>letter-spacing</li>
-      </ul>
-    </div>
-
-    <!-- Carte 5 -->
-    <div class="card" data-card="5">
-      <h2>Box Model</h2>
-      <ul>
-        <li>margin</li>
-        <li>padding</li>
-        <li>border</li>
-        <li>width</li>
-        <li>height</li>
-        <li>box-sizing</li>
-      </ul>
-    </div>
-
-    <!-- Carte 6 -->
-    <div class="card" data-card="6">
-      <h2>Background</h2>
-      <ul>
-        <li>background</li>
-        <li>background-color</li>
-        <li>background-image</li>
-        <li>background-size</li>
-        <li>background-position</li>
-      </ul>
-    </div>
-
-    <!-- Carte 7 -->
-    <div class="card" data-card="7">
-      <h2>Display & Position</h2>
-      <ul>
-        <li>display</li>
-        <li>flex</li>
-        <li>grid</li>
-        <li>position</li>
-        <li>relative</li>
-        <li>absolute</li>
-        <li>fixed</li>
-      </ul>
-    </div>
-
-    <!-- Carte 8 -->
-    <div class="card" data-card="8">
-      <h2>Flexbox</h2>
-      <ul>
-        <li>display: flex</li>
-        <li>justify-content</li>
-        <li>align-items</li>
-        <li>flex-direction</li>
-      </ul>
-    </div>
-
-    <!-- Carte 9 -->
-    <div class="card" data-card="9">
-      <h2>Effets visuels</h2>
-      <ul>
-        <li>border-radius</li>
-        <li>box-shadow</li>
-        <li>opacity</li>
-      </ul>
-    </div>
-
-    <!-- Carte 10 -->
-    <div class="card" data-card="10">
-      <h2>Animations</h2>
-      <ul>
-        <li>transition</li>
-        <li>transform</li>
-        <li>scale()</li>
-        <li>translate()</li>
-      </ul>
-    </div>
-
-    <!-- Carte 11 -->
-    <div class="card" data-card="11">
-      <h2>Interactions</h2>
-      <ul>
-        <li>:hover</li>
-        <li>:active</li>
-        <li>:focus</li>
-        <li>cursor: pointer</li>
-      </ul>
-    </div>
-
-    <!-- Carte 12 -->
-    <div class="card" data-card="12">
-      <h2>Responsive</h2>
-      <ul>
-        <li>@media</li>
-        <li>max-width</li>
-        <li>min-width</li>
-      </ul>
-    </div>
-
+<!-- HEADER STYLÉ -->
+<div class="header-container">
+  <div class="header">
+    <h1>Résumé des bases du CSS</h1>
+    <p>Cheat Sheet • Débutant • Fondamentaux •CHAMDAANE😒<br>
+    Khalilath t'es en congé donc ...👌</p>
   </div>
 </div>
 
-<div class="footer">
-  <div class="footer-signature">Fait pas ton geek fantôme CHAMDAANE • Khalilath t'es en congé donc ...👌</div>
-</div>
+<!-- CONTENU PRINCIPAL -->
+<main class="main-content">
+  <div class="cards-container">
+    <div class="cards-grid">
+      
+      <!-- Carte 1 -->
+      <div class="card" data-card="1">
+        <h2>Structure CSS</h2>
+        <ul>
+          <li>sélecteur { }</li>
+          <li>propriété: valeur;</li>
+        </ul>
+      </div>
+
+      <!-- Carte 2 -->
+      <div class="card" data-card="2">
+        <h2>Sélecteurs</h2>
+        <ul>
+          <li>p {}</li>
+          <li>.class {}</li>
+          <li>#id {}</li>
+          <li>* {}</li>
+          <li>div p {}</li>
+          <li>div > p {}</li>
+        </ul>
+      </div>
+
+      <!-- Carte 3 -->
+      <div class="card" data-card="3">
+        <h2>Couleurs</h2>
+        <ul>
+          <li>color: red;</li>
+          <li>color: #ff0000;</li>
+          <li>color: rgb(255,0,0);</li>
+          <li>color: rgba(0,0,0,0.5);</li>
+        </ul>
+      </div>
+
+      <!-- Carte 4 -->
+      <div class="card" data-card="4">
+        <h2>Texte & Police</h2>
+        <ul>
+          <li>font-family</li>
+          <li>font-size</li>
+          <li>font-weight</li>
+          <li>text-align</li>
+          <li>line-height</li>
+          <li>letter-spacing</li>
+        </ul>
+      </div>
+
+      <!-- Carte 5 -->
+      <div class="card" data-card="5">
+        <h2>Box Model</h2>
+        <ul>
+          <li>margin</li>
+          <li>padding</li>
+          <li>border</li>
+          <li>width</li>
+          <li>height</li>
+          <li>box-sizing</li>
+        </ul>
+      </div>
+
+      <!-- Carte 6 -->
+      <div class="card" data-card="6">
+        <h2>Background</h2>
+        <ul>
+          <li>background</li>
+          <li>background-color</li>
+          <li>background-image</li>
+          <li>background-size</li>
+          <li>background-position</li>
+        </ul>
+      </div>
+
+      <!-- Carte 7 -->
+      <div class="card" data-card="7">
+        <h2>Display & Position</h2>
+        <ul>
+          <li>display</li>
+          <li>flex</li>
+          <li>grid</li>
+          <li>position</li>
+          <li>relative</li>
+          <li>absolute</li>
+          <li>fixed</li>
+        </ul>
+      </div>
+
+      <!-- Carte 8 -->
+      <div class="card" data-card="8">
+        <h2>Flexbox</h2>
+        <ul>
+          <li>display: flex</li>
+          <li>justify-content</li>
+          <li>align-items</li>
+          <li>flex-direction</li>
+        </ul>
+      </div>
+
+      <!-- Carte 9 -->
+      <div class="card" data-card="9">
+        <h2>Effets visuels</h2>
+        <ul>
+          <li>border-radius</li>
+          <li>box-shadow</li>
+          <li>opacity</li>
+        </ul>
+      </div>
+
+      <!-- Carte 10 -->
+      <div class="card" data-card="10">
+        <h2>Animations</h2>
+        <ul>
+          <li>transition</li>
+          <li>transform</li>
+          <li>scale()</li>
+          <li>translate()</li>
+        </ul>
+      </div>
+
+      <!-- Carte 11 -->
+      <div class="card" data-card="11">
+        <h2>Interactions</h2>
+        <ul>
+          <li>:hover</li>
+          <li>:active</li>
+          <li>:focus</li>
+          <li>cursor: pointer</li>
+        </ul>
+      </div>
+
+      <!-- Carte 12 -->
+      <div class="card" data-card="12">
+        <h2>Responsive</h2>
+        <ul>
+          <li>@media</li>
+          <li>max-width</li>
+          <li>min-width</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER VOYANT -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-title">Maîtrise le CSS comme un Pro</div>
+    <div class="footer-subtitle">Code propre • Design moderne • Accessibilité • Performance</div>
+    <div class="footer-signature">Fait pas ton geek fantôme CHAMDAANE</div>
+    <div class="footer-copyright">Résumé CSS • Apprentissage Web • HTML + CSS only</div>
+  </div>
+</footer>
 
 <!-- Overlay pour carte ouverte -->
 <div class="card-overlay"></div>
 
-<!-- Template pour carte expanded (sera injecté par JavaScript) -->
+<!-- Template pour carte expanded -->
 <template id="card-template">
   <div class="card-expanded">
     <div class="card-header">
