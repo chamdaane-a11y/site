@@ -1,86 +1,481 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Résumé des bases CSS</title>
+<title>CSS Bases</title>
+
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+<rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23007AFF%22/>
+<text x=%2250%25%22 y=%2255%25%22 font-family=%22Arial%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22>
+#</text></svg>">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+/* ===== DESIGN SYSTEM (Variables CSS) ===== */
+:root {
+  /* Couleurs - Palette moderne et contrastée */
+  --color-primary: #007AFF; /* Bleu Apple-like */
+  --color-surface: #FFFFFF;
+  --color-background: #F5F5F7; /* Gris très léger Apple */
+  --color-text: #1D1D1F;
+  --color-text-secondary: #86868B;
+  --color-border: #D2D2D7;
+  --color-hover: #F5F5F7;
+  --color-accent: #FF2D55; /* Pour les éléments d'action forts */
+  --color-gradient-start: #007AFF;
+  --color-gradient-end: #5856D6;
+
+  /* Espacements (8px base) */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+
+  /* Typographie */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Courier New", monospace;
+
+  /* Ombres et effets */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --shadow-glow: 0 0 40px rgba(0, 122, 255, 0.15);
+  
+  /* Bordures */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-body{
-  font-family: Arial, sans-serif;
-  background:#0f172a;
-  color:#e5e7eb;
-  line-height:1.6;
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:40px 20px;
+html {
+  scroll-behavior: smooth;
 }
 
-.header{
-  text-align:center;
-  margin-bottom:40px;
+/* ===== TYPOGRAPHIE & BODY ===== */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: clamp(16px, 1.5vw, 18px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.header h1{
-  font-size:32px;
-  color:white;
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  flex: 1;
 }
 
-.header p{
-  color:#cbd5f5;
-  margin-top:10px;
+/* ===== HEADER AVEC GLASSMORPHISM ===== */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-xl) 0;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-md);
+  margin-top: var(--space-xl);
+  position: relative;
+  overflow: hidden;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-  gap:20px;
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
 }
 
-.card{
-  background:white;
-  color:#0f172a;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.2);
-  transition:0.3s;
+.header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.card:hover{
-  transform:translateY(-5px);
+.header p {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
 }
 
-.card h2{
-  font-size:18px;
-  margin-bottom:10px;
-  border-left:4px solid #3b82f6;
-  padding-left:8px;
-  color:#1e293b;
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
 }
 
-.card ul{
-  list-style:none;
+/* ===== CARDS SUPER ÉVOLUÉES ===== */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
 }
 
-.card ul li{
-  font-size:14px;
-  padding:4px 0;
-  font-family: monospace;
+/* Effet de fond animé */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(0, 122, 255, 0.05) 0%, 
+    rgba(88, 86, 214, 0.05) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  z-index: 0;
 }
 
-.footer{
-  text-align:center;
-  margin-top:40px;
-  font-size:13px;
-  color:#94a3b8;
+/* Bordure animée */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-xl);
+  padding: 2px;
+  background: linear-gradient(135deg, 
+    var(--color-gradient-start), 
+    var(--color-gradient-end),
+    var(--color-accent));
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+}
+
+/* Effets au survol */
+.card:hover {
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transform: translateY(-12px) scale(1.02);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* Icône dans le coin */
+.card::before {
+  content: '✦';
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  opacity: 0.3;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Contenu des cartes */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  padding-left: var(--space-sm);
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.card h2::before {
+  content: '▸';
+  color: var(--color-primary);
+}
+
+/* Listes dans les cartes */
+.card ul {
+  list-style: none;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.card ul li {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-text-secondary);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover ul li {
+  color: var(--color-text);
+  background: rgba(0, 122, 255, 0.05);
+  border-color: rgba(0, 122, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.card:hover ul li::before {
+  opacity: 1;
+}
+
+/* ===== FOOTER VIVANT ET VOYANT ===== */
+.footer {
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(135deg, 
+    var(--color-gradient-start), 
+    var(--color-gradient-end),
+    #AF52DE);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  margin-top: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.footer-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: var(--space-lg);
+  font-weight: 300;
+}
+
+.footer-signature {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: white;
+  color: var(--color-gradient-start);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 50px;
+  display: inline-block;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-smooth);
+  margin-top: var(--space-sm);
+  border: 2px solid white;
+}
+
+.footer-signature:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  background: transparent;
+  color: white;
+}
+
+.footer-copyright {
+  margin-top: var(--space-lg);
+  font-size: 0.9rem;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.footer-copyright::before {
+  content: '©';
+  font-size: 1.2rem;
+}
+
+/* ===== ACCESSIBILITÉ ===== */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== DARK MODE AUTO ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #1D1D1F;
+    --color-background: #000000;
+    --color-text: #F5F5F7;
+    --color-text-secondary: #A1A1A6;
+    --color-border: #424245;
+    --color-hover: #2C2C2E;
+  }
+  
+  .header {
+    background: rgba(29, 29, 31, 0.75);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  
+  .card ul li {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .card:hover ul li {
+    background: rgba(0, 122, 255, 0.15);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-md);
+  }
+  
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-md);
+  }
+  
+  .header {
+    padding: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+  
+  .footer {
+    padding: var(--space-lg) var(--space-md);
+  }
+  
+  .footer-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+  
+  .footer-signature {
+    font-size: 1rem;
+    padding: var(--space-sm) var(--space-md);
+  }
 }
 </style>
 </head>
@@ -91,7 +486,8 @@ body{
 
   <div class="header">
     <h1>Résumé des bases du CSS</h1>
-    <p>Cheat Sheet • Débutant • Fondamentaux • Révision rapide</p>
+    <p>Cheat Sheet • Débutant • Fondamentaux •CHAMDAANE😒<br>
+    Khalilath t'es en congé donc ...👌</p>
   </div>
 
   <div class="grid">
@@ -224,11 +620,16 @@ body{
 
   </div>
 
-  <div class="footer">
-    © Résumé CSS • Apprentissage Web • HTML + CSS only
-  </div>
-
 </div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-title">Maîtrise le CSS comme un Pro</div>
+    <div class="footer-subtitle">Code propre • Design moderne • Accessibilité • Performance</div>
+    <div class="footer-signature">Fait pas ton geek fantôme CHAMDAANE</div>
+    <div class="footer-copyright">Résumé CSS • Apprentissage Web • HTML + CSS only</div>
+  </div>
+</footer>
 
 </body>
 </html>
