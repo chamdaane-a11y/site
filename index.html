@@ -1,31 +1,40 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
 <title>CSS Bases</title>
 
-<link rel="icon" href="data:image/svg+xml,
-<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
-<rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23007AFF%22/>
-<text x=%2250%25%22 y=%2255%25%22 font-family=%22Arial%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22>
-#</text></svg>">
+<!-- FAVICON avec H -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23007AFF%22/><text x=%2250%25%22 y=%2260%25%22 font-family=%22Arial%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22>H</text></svg>">
 
 <style>
-/* ===== DESIGN SYSTEM (Variables CSS) ===== */
+/* ===== FORCER LE THÈME CLAIR ===== */
 :root {
-  /* Couleurs - Palette moderne et contrastée */
-  --color-primary: #007AFF; /* Bleu Apple-like */
-  --color-surface: #FFFFFF;
-  --color-background: #F5F5F7; /* Gris très léger Apple */
-  --color-text: #1D1D1F;
-  --color-text-secondary: #86868B;
-  --color-border: #D2D2D7;
-  --color-hover: #F5F5F7;
-  --color-accent: #FF2D55; /* Pour les éléments d'action forts */
-  --color-gradient-start: #007AFF;
-  --color-gradient-end: #5856D6;
+  color-scheme: light only;
+}
 
-  /* Espacements (8px base) */
+/* ===== VARIABLES CSS ===== */
+:root {
+  /* Couleurs mode normal */
+  --color-primary: #007AFF;
+  --color-surface: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-text: #000000;
+  --color-text-secondary: #555555;
+  --color-border: #E0E0E0;
+  --color-hover: #F5F5F5;
+  
+  /* Couleurs mode data school (quand carte ouverte) */
+  --data-bg: #0A0A0A;
+  --data-surface: #1A1A1A;
+  --data-text: #FFFFFF;
+  --data-accent: #00D4AA;
+  --data-secondary: #00B8FF;
+  --data-glow: rgba(0, 212, 170, 0.3);
+  
+  /* Espacements */
   --space-xs: 8px;
   --space-sm: 16px;
   --space-md: 24px;
@@ -35,26 +44,24 @@
   /* Typographie */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "SF Mono", Monaco, "Courier New", monospace;
+  --font-data: "Courier New", monospace;
 
-  /* Ombres et effets */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
-  --shadow-glow: 0 0 40px rgba(0, 122, 255, 0.15);
+  /* Ombres */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.1);
   
   /* Bordures */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
 
   /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --transition-fast: 200ms ease;
+  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ===== RESET & BASE ===== */
+/* ===== RESET ===== */
 * {
   margin: 0;
   padding: 0;
@@ -63,418 +70,369 @@
 
 html {
   scroll-behavior: smooth;
+  background: white;
 }
 
-/* ===== TYPOGRAPHIE & BODY ===== */
+/* ===== BODY ===== */
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-background);
+  background: var(--color-background);
   color: var(--color-text);
-  line-height: 1.5;
-  font-weight: 400;
-  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  transition: background-color var(--transition-smooth);
 }
 
-/* ===== LAYOUT ===== */
-.container {
+body.data-mode {
+  background: var(--data-bg);
+  color: var(--data-text);
+  overflow: hidden;
+}
+
+/* ===== OVERLAY (pour carte ouverte) ===== */
+.card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.card-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== CARTES ===== */
+.cards-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--space-xl);
-  flex: 1;
 }
 
-/* ===== HEADER AVEC GLASSMORPHISM ===== */
-.header {
-  text-align: center;
-  margin-bottom: var(--space-xl);
-  padding: var(--space-xl) 0;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: var(--radius-xl);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Carte normale */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
   box-shadow: var(--shadow-md);
-  margin-top: var(--space-xl);
+  border: 2px solid var(--color-border);
+  transition: all var(--transition-smooth);
+  cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
-.header::before {
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-end));
-}
-
-.header h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  margin-bottom: var(--space-sm);
-  line-height: 1.1;
-  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.header p {
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  color: var(--color-text-secondary);
-  max-width: 600px;
-  margin: 0 auto;
-  font-weight: 300;
-}
-
-/* ===== GRID ===== */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-lg);
-  margin-bottom: var(--space-xl);
-}
-
-/* ===== CARDS SUPER ÉVOLUÉES ===== */
-.card {
-  background: var(--color-surface);
-  border-radius: var(--radius-xl);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-md);
-  border: 1px solid transparent;
-  transition: all var(--transition-bounce);
-  position: relative;
-  overflow: hidden;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-}
-
-/* Effet de fond animé */
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, 
-    rgba(0, 122, 255, 0.05) 0%, 
-    rgba(88, 86, 214, 0.05) 100%);
-  opacity: 0;
-  transition: opacity var(--transition-smooth);
-  z-index: 0;
-}
-
-/* Bordure animée */
-.card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: var(--radius-xl);
-  padding: 2px;
-  background: linear-gradient(135deg, 
-    var(--color-gradient-start), 
-    var(--color-gradient-end),
-    var(--color-accent));
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--transition-smooth);
-}
-
-/* Effets au survol */
-.card:hover {
-  box-shadow: var(--shadow-lg), var(--shadow-glow);
-  transform: translateY(-12px) scale(1.02);
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-smooth);
 }
 
 .card:hover::before {
-  opacity: 1;
-}
-
-.card:hover::after {
-  opacity: 1;
-}
-
-/* Icône dans le coin */
-.card::before {
-  content: '✦';
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  font-size: 1.2rem;
-  color: var(--color-primary);
-  opacity: 0.3;
-  transition: opacity var(--transition-fast);
-}
-
-.card:hover::before {
-  opacity: 1;
-  animation: spin 2s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Contenu des cartes */
-.card > * {
-  position: relative;
-  z-index: 1;
+  transform: scaleX(1);
 }
 
 .card h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.3rem;
   margin-bottom: var(--space-sm);
-  padding-left: var(--space-sm);
-  border-left: 4px solid var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
 
 .card h2::before {
-  content: '▸';
-  color: var(--color-primary);
+  content: '▶';
+  font-size: 0.8rem;
 }
 
-/* Listes dans les cartes */
 .card ul {
   list-style: none;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
 }
 
 .card ul li {
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) 0;
   color: var(--color-text-secondary);
-  background: rgba(0, 0, 0, 0.02);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-  border: 1px solid transparent;
-  position: relative;
-  overflow: hidden;
+  border-bottom: 1px solid var(--color-hover);
 }
 
-.card ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 3px;
-  background: var(--color-primary);
+.card ul li:last-child {
+  border-bottom: none;
+}
+
+/* Carte en mode data school (plein écran) */
+.card-expanded {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh;
+  background: var(--data-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: 0 0 60px var(--data-glow);
+  border: 2px solid var(--data-accent);
+  z-index: 1001;
   opacity: 0;
-  transition: opacity var(--transition-fast);
+  visibility: hidden;
+  overflow-y: auto;
+  transition: all var(--transition-smooth);
 }
 
-.card:hover ul li {
-  color: var(--color-text);
-  background: rgba(0, 122, 255, 0.05);
-  border-color: rgba(0, 122, 255, 0.1);
-  transform: translateX(4px);
-}
-
-.card:hover ul li::before {
+.card-expanded.active {
   opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
 }
 
-/* ===== FOOTER VIVANT ET VOYANT ===== */
-.footer {
-  text-align: center;
-  padding: var(--space-xl) var(--space-lg);
-  font-size: 1rem;
-  color: white;
-  background: linear-gradient(135deg, 
-    var(--color-gradient-start), 
-    var(--color-gradient-end),
-    #AF52DE);
-  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  margin-top: var(--space-xl);
+/* Style data school pour carte ouverte */
+.card-expanded .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--data-accent);
+}
+
+.card-expanded .card-title {
+  font-family: var(--font-data);
+  font-size: 2rem;
+  color: var(--data-accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.card-expanded .card-title::before {
+  content: '>_';
+  color: var(--data-secondary);
+  font-size: 1.5rem;
+}
+
+.card-expanded .card-close {
+  background: transparent;
+  border: 2px solid var(--data-secondary);
+  color: var(--data-secondary);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.card-expanded .card-close:hover {
+  background: var(--data-secondary);
+  color: var(--data-surface);
+  transform: rotate(90deg);
+}
+
+.card-expanded .card-content {
+  font-family: var(--font-data);
+  color: var(--data-text);
+}
+
+.card-expanded .code-block {
+  background: rgba(0, 0, 0, 0.5);
+  border-left: 4px solid var(--data-accent);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  overflow-x: auto;
+}
+
+.card-expanded .code-block code {
+  color: var(--data-secondary);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.card-expanded .properties-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.card-expanded .properties-list li {
+  padding: var(--space-sm);
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
   position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
 }
 
-.footer::before {
+.card-expanded .properties-list li::before {
+  content: '✓';
+  position: absolute;
+  right: var(--space-sm);
+  color: var(--data-accent);
+}
+
+/* Effets de lumières data mode */
+.card-expanded::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    var(--data-accent), 
+    var(--data-secondary),
+    transparent 70%);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+  opacity: 0.5;
+  filter: blur(10px);
 }
 
-.footer-content {
-  position: relative;
-  z-index: 2;
-  max-width: 600px;
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  padding: var(--space-xl) var(--space-xl) 0;
+  max-width: 800px;
   margin: 0 auto;
 }
 
-.footer-title {
-  font-size: 1.8rem;
-  font-weight: 700;
+.header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: var(--space-sm);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(90deg, var(--color-primary), #5856D6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.footer-subtitle {
+.header p {
+  color: var(--color-text-secondary);
   font-size: 1.1rem;
-  opacity: 0.9;
-  margin-bottom: var(--space-lg);
-  font-weight: 300;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: var(--space-xl);
+  margin-top: var(--space-xl);
+  border-top: 2px solid var(--color-border);
 }
 
 .footer-signature {
   font-family: var(--font-mono);
-  font-size: 1.2rem;
-  font-weight: 700;
-  background: white;
-  color: var(--color-gradient-start);
-  padding: var(--space-sm) var(--space-lg);
-  border-radius: 50px;
-  display: inline-block;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-  transition: all var(--transition-smooth);
-  margin-top: var(--space-sm);
-  border: 2px solid white;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
 }
 
-.footer-signature:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-  background: transparent;
-  color: white;
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
 }
 
-.footer-copyright {
-  margin-top: var(--space-lg);
-  font-size: 0.9rem;
-  opacity: 0.8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-}
-
-.footer-copyright::before {
-  content: '©';
-  font-size: 1.2rem;
-}
-
-/* ===== ACCESSIBILITÉ ===== */
-*:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ===== DARK MODE AUTO ===== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-surface: #1D1D1F;
-    --color-background: #000000;
-    --color-text: #F5F5F7;
-    --color-text-secondary: #A1A1A6;
-    --color-border: #424245;
-    --color-hover: #2C2C2E;
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  
-  .header {
-    background: rgba(29, 29, 31, 0.75);
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-  
-  .card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-  }
-  
-  .card ul li {
-    background: rgba(255, 255, 255, 0.05);
-  }
-  
-  .card:hover ul li {
-    background: rgba(0, 122, 255, 0.15);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
+
+.card {
+  animation: slideIn 0.5s ease backwards;
+}
+
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(4) { animation-delay: 0.3s; }
+.card:nth-child(5) { animation-delay: 0.4s; }
+.card:nth-child(6) { animation-delay: 0.5s; }
+.card:nth-child(7) { animation-delay: 0.6s; }
+.card:nth-child(8) { animation-delay: 0.7s; }
+.card:nth-child(9) { animation-delay: 0.8s; }
+.card:nth-child(10) { animation-delay: 0.9s; }
+.card:nth-child(11) { animation-delay: 1s; }
+.card:nth-child(12) { animation-delay: 1.1s; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  .container {
+  .cards-container {
     padding: var(--space-md);
   }
   
-  .grid {
+  .cards-grid {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: var(--space-md);
   }
   
-  .header {
+  .card-expanded {
+    width: 95%;
     padding: var(--space-lg);
-    margin-top: var(--space-md);
   }
   
-  .footer {
-    padding: var(--space-lg) var(--space-md);
-  }
-  
-  .footer-title {
+  .card-expanded .card-title {
     font-size: 1.5rem;
+  }
+  
+  .card-expanded .properties-list {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
-  .grid {
+  .cards-grid {
     grid-template-columns: 1fr;
   }
   
-  .header h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
+  .header {
+    padding: var(--space-md);
   }
   
-  .footer-signature {
-    font-size: 1rem;
-    padding: var(--space-sm) var(--space-md);
+  .header h1 {
+    font-size: 1.8rem;
   }
 }
 </style>
@@ -482,17 +440,16 @@ body {
 
 <body>
 
-<div class="container">
+<div class="header">
+  <h1>Résumé des bases du CSS</h1>
+  <p>Clique sur une carte pour l'ouvrir en mode data school</p>
+</div>
 
-  <div class="header">
-    <h1>Résumé des bases du CSS</h1>
-    <p>Cheat Sheet • Débutant • Fondamentaux •CHAMDAANE😒<br>
-    Khalilath t'es en congé donc ...👌</p>
-  </div>
-
-  <div class="grid">
-
-    <div class="card">
+<div class="cards-container">
+  <div class="cards-grid">
+    
+    <!-- Carte 1 -->
+    <div class="card" data-card="1">
       <h2>Structure CSS</h2>
       <ul>
         <li>sélecteur { }</li>
@@ -500,7 +457,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 2 -->
+    <div class="card" data-card="2">
       <h2>Sélecteurs</h2>
       <ul>
         <li>p {}</li>
@@ -512,7 +470,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 3 -->
+    <div class="card" data-card="3">
       <h2>Couleurs</h2>
       <ul>
         <li>color: red;</li>
@@ -522,7 +481,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 4 -->
+    <div class="card" data-card="4">
       <h2>Texte & Police</h2>
       <ul>
         <li>font-family</li>
@@ -534,7 +494,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 5 -->
+    <div class="card" data-card="5">
       <h2>Box Model</h2>
       <ul>
         <li>margin</li>
@@ -546,7 +507,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 6 -->
+    <div class="card" data-card="6">
       <h2>Background</h2>
       <ul>
         <li>background</li>
@@ -557,7 +519,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 7 -->
+    <div class="card" data-card="7">
       <h2>Display & Position</h2>
       <ul>
         <li>display</li>
@@ -570,7 +533,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 8 -->
+    <div class="card" data-card="8">
       <h2>Flexbox</h2>
       <ul>
         <li>display: flex</li>
@@ -580,7 +544,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 9 -->
+    <div class="card" data-card="9">
       <h2>Effets visuels</h2>
       <ul>
         <li>border-radius</li>
@@ -589,7 +554,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 10 -->
+    <div class="card" data-card="10">
       <h2>Animations</h2>
       <ul>
         <li>transition</li>
@@ -599,7 +565,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 11 -->
+    <div class="card" data-card="11">
       <h2>Interactions</h2>
       <ul>
         <li>:hover</li>
@@ -609,7 +576,8 @@ body {
       </ul>
     </div>
 
-    <div class="card">
+    <!-- Carte 12 -->
+    <div class="card" data-card="12">
       <h2>Responsive</h2>
       <ul>
         <li>@media</li>
@@ -619,17 +587,245 @@ body {
     </div>
 
   </div>
-
 </div>
 
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-title">Maîtrise le CSS comme un Pro</div>
-    <div class="footer-subtitle">Code propre • Design moderne • Accessibilité • Performance</div>
-    <div class="footer-signature">Fait pas ton geek fantôme CHAMDAANE</div>
-    <div class="footer-copyright">Résumé CSS • Apprentissage Web • HTML + CSS only</div>
+<div class="footer">
+  <div class="footer-signature">Fait pas ton geek fantôme CHAMDAANE • Khalilath t'es en congé donc ...👌</div>
+</div>
+
+<!-- Overlay pour carte ouverte -->
+<div class="card-overlay"></div>
+
+<!-- Template pour carte expanded (sera injecté par JavaScript) -->
+<template id="card-template">
+  <div class="card-expanded">
+    <div class="card-header">
+      <div class="card-title"></div>
+      <button class="card-close">×</button>
+    </div>
+    <div class="card-content">
+      <div class="code-block">
+        <code></code>
+      </div>
+      <ul class="properties-list"></ul>
+    </div>
   </div>
-</footer>
+</template>
+
+<script>
+// Données pour chaque carte en mode data school
+const cardData = {
+  1: {
+    title: "STRUCTURE CSS",
+    code: "sélecteur {\n  propriété: valeur;\n  propriété2: valeur2;\n}",
+    properties: [
+      "Sélecteur : cible l'élément HTML",
+      "Propriété : caractéristique à modifier",
+      "Valeur : paramètre de la propriété",
+      "Bloc : entre { }",
+      "Déclaration : propriété:valeur;"
+    ]
+  },
+  2: {
+    title: "SÉLECTEURS CSS",
+    code: "p { color: blue; }\n.class { font-size: 16px; }\n#id { margin: 0; }\n* { box-sizing: border-box; }",
+    properties: [
+      "Élément : p, div, h1...",
+      "Classe : .ma-classe",
+      "ID : #mon-id",
+      "Universel : * (tous éléments)",
+      "Descendant : div p",
+      "Enfant direct : div > p"
+    ]
+  },
+  3: {
+    title: "SYSTÈME DE COULEURS",
+    code: "color: red;\ncolor: #FF0000;\ncolor: rgb(255, 0, 0);\ncolor: rgba(255, 0, 0, 0.5);",
+    properties: [
+      "Noms : red, blue, green",
+      "HEX : #RRGGBB",
+      "RGB : rgb(0-255, 0-255, 0-255)",
+      "RGBA : rgb + transparence",
+      "HSL : teinte, saturation, luminosité"
+    ]
+  },
+  4: {
+    title: "TYPOGRAPHIE",
+    code: "font-family: Arial, sans-serif;\nfont-size: 16px;\nfont-weight: bold;\ntext-align: center;",
+    properties: [
+      "font-family : police de caractères",
+      "font-size : taille du texte",
+      "font-weight : épaisseur (bold, normal)",
+      "text-align : alignement horizontal",
+      "line-height : hauteur de ligne",
+      "letter-spacing : espacement lettres"
+    ]
+  },
+  5: {
+    title: "BOX MODEL",
+    code: ".element {\n  margin: 20px;\n  padding: 15px;\n  border: 2px solid black;\n  width: 300px;\n}",
+    properties: [
+      "Margin : espace extérieur",
+      "Padding : espace intérieur",
+      "Border : bordure",
+      "Width : largeur",
+      "Height : hauteur",
+      "box-sizing : mode de calcul"
+    ]
+  },
+  6: {
+    title: "BACKGROUND",
+    code: "background: #fff url('image.jpg');\nbackground-size: cover;\nbackground-position: center;\nbackground-repeat: no-repeat;",
+    properties: [
+      "background-color : couleur de fond",
+      "background-image : image de fond",
+      "background-size : taille (cover, contain)",
+      "background-position : position",
+      "background-repeat : répétition"
+    ]
+  },
+  7: {
+    title: "DISPLAY & POSITION",
+    code: ".element {\n  display: flex;\n  position: relative;\n  top: 10px;\n  left: 20px;\n}",
+    properties: [
+      "display : block, inline, flex, grid",
+      "position : static, relative, absolute",
+      "top/bottom/left/right : positionnement",
+      "z-index : ordre d'empilement",
+      "float : flottement"
+    ]
+  },
+  8: {
+    title: "FLEXBOX",
+    code: ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  flex-direction: column;\n}",
+    properties: [
+      "display: flex : active flexbox",
+      "justify-content : alignement horizontal",
+      "align-items : alignement vertical",
+      "flex-direction : direction (row, column)",
+      "flex-wrap : retour à la ligne"
+    ]
+  },
+  9: {
+    title: "EFFETS VISUELS",
+    code: ".element {\n  border-radius: 10px;\n  box-shadow: 0 4px 8px rgba(0,0,0,0.1);\n  opacity: 0.8;\n}",
+    properties: [
+      "border-radius : coins arrondis",
+      "box-shadow : ombre portée",
+      "opacity : transparence (0 à 1)",
+      "filter : effets de filtre",
+      "blend-mode : mode de fusion"
+    ]
+  },
+  10: {
+    title: "ANIMATIONS",
+    code: ".element {\n  transition: all 0.3s ease;\n  transform: scale(1.1) rotate(5deg);\n}",
+    properties: [
+      "transition : animation fluide",
+      "transform : transformation 2D/3D",
+      "scale() : échelle",
+      "translate() : déplacement",
+      "rotate() : rotation",
+      "@keyframes : animations complexes"
+    ]
+  },
+  11: {
+    title: "INTERACTIONS",
+    code: "a:hover { color: red; }\nbutton:active { transform: scale(0.95); }\ninput:focus { outline: 2px solid blue; }",
+    properties: [
+      ":hover : au survol",
+      ":active : pendant le clic",
+      ":focus : quand focus (tabulation)",
+      "cursor : type de curseur",
+      "user-select : sélection texte"
+    ]
+  },
+  12: {
+    title: "RESPONSIVE DESIGN",
+    code: "@media (max-width: 768px) {\n  .element { font-size: 14px; }\n}\n\n@media (min-width: 1200px) {\n  .container { max-width: 1140px; }\n}",
+    properties: [
+      "@media : requête média",
+      "max-width : largeur maximale",
+      "min-width : largeur minimale",
+      "orientation : portrait/paysage",
+      "resolution : densité pixels"
+    ]
+  }
+};
+
+// Gestion des événements
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = document.querySelectorAll('.card');
+  const overlay = document.querySelector('.card-overlay');
+  const template = document.getElementById('card-template');
+  const body = document.body;
+  
+  cards.forEach(card => {
+    card.addEventListener('click', function() {
+      const cardId = this.getAttribute('data-card');
+      openCard(cardId);
+    });
+  });
+  
+  function openCard(cardId) {
+    const data = cardData[cardId];
+    if (!data) return;
+    
+    // Créer la carte expanded
+    const cardClone = template.content.cloneNode(true);
+    const expandedCard = cardClone.querySelector('.card-expanded');
+    const cardTitle = expandedCard.querySelector('.card-title');
+    const codeBlock = expandedCard.querySelector('code');
+    const propertiesList = expandedCard.querySelector('.properties-list');
+    const closeBtn = expandedCard.querySelector('.card-close');
+    
+    // Remplir les données
+    cardTitle.textContent = data.title;
+    codeBlock.textContent = data.code;
+    
+    // Ajouter les propriétés
+    data.properties.forEach(prop => {
+      const li = document.createElement('li');
+      li.textContent = prop;
+      propertiesList.appendChild(li);
+    });
+    
+    // Ajouter au body
+    document.body.appendChild(expandedCard);
+    
+    // Activer le mode data school
+    setTimeout(() => {
+      body.classList.add('data-mode');
+      overlay.classList.add('active');
+      expandedCard.classList.add('active');
+    }, 10);
+    
+    // Bouton fermer
+    closeBtn.addEventListener('click', closeCard);
+    overlay.addEventListener('click', closeCard);
+    
+    // Échap pour fermer
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeCard();
+    });
+    
+    function closeCard() {
+      expandedCard.classList.remove('active');
+      overlay.classList.remove('active');
+      
+      setTimeout(() => {
+        body.classList.remove('data-mode');
+        expandedCard.remove();
+      }, 400);
+    }
+  }
+  
+  // Animation au chargement
+  cards.forEach((card, index) => {
+    card.style.animationDelay = `${index * 0.1}s`;
+  });
+});
+</script>
 
 </body>
 </html>
