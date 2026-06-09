@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Restafy — L'OMS qui digitalise les restaurants d'Afrique de l'Ouest. 0% commission. Pr\u00e9sent\u00e9 aux Matinales des Entreprises, S\u00e8me City.">
+<title>Restafy | Matinales des Entreprises — S\u00e8me City</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23FF6B35%22/><text x=%2250%25%22 y=%2265%25%22 font-family=%22Arial%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22white%22 font-weight=%22bold%22>R</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-2: #1E1E1E;
+  --orange: #FF6B35;
+  --orange-glow: rgba(255, 107, 53, 0.4);
+  --green: #00D68F;
+  --green-glow: rgba(0, 214, 143, 0.3);
+  --blue: #3B82F6;
+  --yellow: #FBBF24;
+  --white: #FFFFFF;
+  --gray-100: #F5F5F5;
+  --gray-300: #D4D4D4;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --font-main: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--white);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,53,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,53,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat 20s ease-in-out infinite;
+}
+.orb-1 { width: 400px; height: 400px; background: rgba(255,107,53,0.12); top: -10%; left: -10%; animation-delay: 0s; }
+.orb-2 { width: 300px; height: 300px; background: rgba(0,214,143,0.08); bottom: 20%; right: -5%; animation-delay: -7s; }
+.orb-3 { width: 250px; height: 250px; background: rgba(59,130,246,0.06); top: 50%; left: 30%; animation-delay: -14s; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.1); }
+  66% { transform: translate(-20px, 30px) scale(0.9); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 20px;
+  background: rgba(10,10,10,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,107,53,0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: 10px 20px;
+  background: rgba(10,10,10,0.95);
+}
+
+.navbar-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--orange);
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--gray-500);
+  font-weight: 400;
+  font-size: 0.75rem;
+  margin-left: 8px;
+}
+
+.nav-cta {
+  background: var(--orange);
+  color: var(--bg);
+  padding: 8px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-cta:hover {
+  background: #ff8555;
+  transform: scale(1.05);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px 60px;
+  position: relative;
+}
+
+.event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,107,53,0.1);
+  border: 1px solid rgba(255,107,53,0.25);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 0.75rem;
+  color: var(--orange);
+  font-weight: 500;
+  margin-bottom: 32px;
+  animation: fadeInDown 0.8s ease forwards;
+  opacity: 0;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.event-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s 0.2s ease forwards;
+  opacity: 0;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(135deg, var(--orange), #FF9F1C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--gray-300);
+  line-height: 1.6;
+  max-width: 380px;
+  margin: 0 auto 40px;
+  animation: fadeInUp 0.8s 0.4s ease forwards;
+  opacity: 0;
+  font-weight: 300;
+}
+
+.hero-sub strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  animation: fadeInUp 0.8s 0.6s ease forwards;
+  opacity: 0;
+  margin-bottom: 40px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  animation: fadeInUp 0.8s 0.8s ease forwards;
+  opacity: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.cta-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--orange), #FF9F1C);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cta-primary:hover::after { opacity: 1; }
+.cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--orange-glow); }
+
+.cta-secondary {
+  color: var(--gray-300);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.cta-secondary:hover { color: var(--orange); }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeInUp 1s 1.2s ease forwards, bounce 2s 2s infinite;
+  opacity: 0;
+}
+
+.scroll-indicator span {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray-500);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--orange), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+  0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 80px 0;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--orange);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  color: var(--gray-300);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* ===== PROBLEM SECTION ===== */
+.problem-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.problem-card {
+  background: rgba(255,59,48,0.05);
+  border: 1px solid rgba(255,59,48,0.15);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.3s ease;
+}
+
+.problem-card:hover {
+  border-color: rgba(255,59,48,0.3);
+  background: rgba(255,59,48,0.08);
+  transform: translateX(4px);
+}
+
+.problem-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.problem-text h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #FF6B6B;
+}
+
+.problem-text p {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+/* ===== SOLUTION / FEATURES ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 24px 20px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.feature-card:hover {
+  border-color: rgba(255,107,53,0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.feature-card:hover::before { opacity: 1; }
+
+.feature-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.feature-emoji {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+/* ===== FLOW SECTION ===== */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.flow::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--orange), var(--green), var(--blue));
+}
+
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  position: relative;
+}
+
+.flow-dot {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  z-index: 1;
+  transition: all 0.3s;
+}
+
+.flow-step:hover .flow-dot {
+  background: var(--orange);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--orange-glow);
+}
+
+.flow-info h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.flow-info p {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+/* ===== PRICING HIGHLIGHT ===== */
+.pricing-box {
+  background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(0,214,143,0.05));
+  border: 1px solid rgba(255,107,53,0.2);
+  border-radius: 24px;
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(255,107,53,0.05), transparent, rgba(0,214,143,0.03), transparent);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+
+.pricing-zero {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.pricing-zero span {
+  font-size: 2.5rem;
+}
+
+.pricing-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.pricing-desc {
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+  line-height: 1.6;
+}
+
+.pricing-compare {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.compare-tag {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.compare-bad {
+  background: rgba(255,59,48,0.1);
+  border: 1px solid rgba(255,59,48,0.2);
+  color: #FF6B6B;
+  text-decoration: line-through;
+}
+
+.compare-good {
+  background: rgba(0,214,143,0.1);
+  border: 1px solid rgba(0,214,143,0.2);
+  color: var(--green);
+}
+
+/* ===== ABOUT ===== */
+.about-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.about-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), #FF9F1C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--bg);
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+.about-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--orange);
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+.about-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.about-role {
+  color: var(--orange);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.about-bio {
+  color: var(--gray-300);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.about-tag {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--gray-300);
+}
+
+/* ===== TECH STACK ===== */
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.tech-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--gray-300);
+  transition: all 0.3s;
+}
+
+.tech-pill:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  text-align: center;
+  padding: 80px 0 60px;
+}
+
+.final-cta .section-title {
+  margin-bottom: 24px;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.cta-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 16px;
+  text-decoration: none;
+  border: 2px solid var(--orange);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cta-outline:hover {
+  background: rgba(255,107,53,0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-event {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray-500);
+  margin-bottom: 8px;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.footer-links a {
+  color: var(--gray-500);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--orange); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== MOBILE OPTIMIZATIONS ===== */
+@media (max-width: 380px) {
+  .hero-stats { gap: 20px; }
+  .stat-value { font-size: 1.6rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .pricing-zero { font-size: 4rem; }
+}
+
+/* ===== DESKTOP ===== */
+@media (min-width: 768px) {
+  .container { max-width: 600px; }
+  .features-grid { gap: 20px; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 10px; }
+
+/* ===== PARTNERS BAR ===== */
+.partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 0;
+  margin-top: 24px;
+  opacity: 0.5;
+}
+
+.partners span {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray-500);
+}
+
+.partner-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+/* ===== SOCIAL LINKS ===== */
+.social-links {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--gray-300);
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.social-link:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: rgba(255,107,53,0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== PAYMENT BADGES ===== */
+.payment-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.payment-badge {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+.payment-badge:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+/* ===== COUNTER ANIMATION ===== */
+.counter-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 40px 0;
+}
+
+.counter-box {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.counter-box:hover {
+  border-color: rgba(255,107,53,0.2);
+  transform: translateY(-4px);
+}
+
+.counter-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.counter-label {
+  font-size: 0.7rem;
+  color: var(--gray-500);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <div class="logo">restafy<span>.shop</span></div>
+    <a href="https://restafy.shop" target="_blank" class="nav-cta">Essayer</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="event-badge">Matinales des Entreprises &mdash; S&egrave;me City</div>
+
+  <h1 class="hero-title">
+    Votre restaurant,<br>
+    <span class="highlight">enfin digitalis&eacute;.</span>
+  </h1>
+
+  <p class="hero-sub">
+    <strong>Restafy</strong> est l'OMS qui centralise commandes, cuisine, paiements Mobile Money et facturation.<br>
+    <strong>0% de commission.</strong>
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">0%</div>
+      <div class="stat-label">Commission</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Modules</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">~5min</div>
+      <div class="stat-label">Setup</div>
+    </div>
+  </div>
+
+  <div class="hero-cta-group">
+    <a href="https://restafy.shop" target="_blank" class="cta-primary">
+      D&eacute;couvrir Restafy &rarr;
+    </a>
+    <a href="#probleme" class="cta-secondary">Voir comment &ccedil;a marche &darr;</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="probleme">
+  <div class="container reveal">
+    <div class="section-label">Le probl&egrave;me</div>
+    <h2 class="section-title">Les restaurants ouest-africains m&eacute;ritent mieux.</h2>
+    <p class="section-desc">Aujourd'hui, la plupart des maquis et restaurants g&egrave;rent tout sur papier, WhatsApp ou Excel. R&eacute;sultat : chaos en cuisine, z&eacute;ro suivi, marges perdues.</p>
+
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="problem-icon">&#128203;</div>
+        <div class="problem-text">
+          <h3>Gestion au stylo &amp; Excel</h3>
+          <p>Pas de visibilit&eacute; sur les ventes, les stocks ou la performance. Impossible de grandir.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">&#128176;</div>
+        <div class="problem-text">
+          <h3>Aucune int&eacute;gration paiement local</h3>
+          <p>MTN MoMo, Moov Money, Celtiis Cash &mdash; non connect&eacute;s. Les captures d'&eacute;cran remplacent la comptabilit&eacute;.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">&#127859;</div>
+        <div class="problem-text">
+          <h3>Cuisine d&eacute;connect&eacute;e</h3>
+          <p>Commandes perdues, priorit&eacute;s confuses, clients qui attendent sans savoir o&ugrave; en est leur plat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container reveal">
+    <div class="section-label">La solution</div>
+    <h2 class="section-title">Un seul syst&egrave;me pour tout piloter.</h2>
+    <p class="section-desc">6 modules connect&eacute;s, du clic client &agrave; la facture normalis&eacute;e. Tout est automatis&eacute; et tra&ccedil;able.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-emoji">&#128187;</span>
+        <h3>Commandes (POS)</h3>
+        <p>Sur place, livraison, QR menu &mdash; une seule file.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji">&#127859;</span>
+        <h3>Cuisine (KDS)</h3>
+        <p>Affichage temps r&eacute;el, priorisation auto.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji">&#128178;</span>
+        <h3>Paiements</h3>
+        <p>MTN, Moov, Celtiis via Kkiapay. Confirmation auto.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji">&#128196;</span>
+        <h3>Facturation</h3>
+        <p>Factures normalis&eacute;es, export Excel/PDF.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji">&#128200;</span>
+        <h3>Analytics</h3>
+        <p>Ventes, plats populaires, performance en temps r&eacute;el.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-emoji">&#128274;</span>
+        <h3>Tables &amp; QR</h3>
+        <p>QR codes par table. Le client scanne et commande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flux">
+  <div class="container reveal">
+    <div class="section-label">Le flux</div>
+    <h2 class="section-title">De la commande &agrave; la facture en 5 &eacute;tapes.</h2>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot">&#128241;</div>
+        <div class="flow-info">
+          <h3>Le client commande</h3>
+          <p>En ligne, QR code table, ou directement sur place.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">&#128230;</div>
+        <div class="flow-info">
+          <h3>Commande centralis&eacute;e</h3>
+          <p>Tout arrive dans l'OMS Restafy, tri&eacute; automatiquement.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">&#128179;</div>
+        <div class="flow-info">
+          <h3>Paiement Mobile Money</h3>
+          <p>MTN MoMo, Moov, Celtiis via Kkiapay. Confirm&eacute; instantan&eacute;ment.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">&#128293;</div>
+        <div class="flow-info">
+          <h3>La cuisine re&ccedil;oit le ticket</h3>
+          <p>KDS temps r&eacute;el avec priorisation intelligente.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">&#9989;</div>
+        <div class="flow-info">
+          <h3>Facture g&eacute;n&eacute;r&eacute;e</h3>
+          <p>Num&eacute;rot&eacute;e, exportable, conforme. L'historique complet en un clic.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="tarification">
+  <div class="container reveal">
+    <div class="section-label">Mod&egrave;le &eacute;conomique</div>
+    <h2 class="section-title">Vos marges restent vos marges.</h2>
+
+    <div class="pricing-box">
+      <div class="pricing-zero">0<span>%</span></div>
+      <div class="pricing-label">Commission sur vos ventes</div>
+      <p class="pricing-desc">
+        Abonnement SaaS fixe et pr&eacute;visible.<br>
+        Plus vous vendez, plus vous gagnez &mdash; pas nous.
+      </p>
+      <div class="pricing-compare">
+        <span class="compare-tag compare-bad">Plateformes : 15-30%</span>
+        <span class="compare-tag compare-good">Restafy : 0%</span>
+      </div>
+    </div>
+
+    <div class="payment-grid">
+      <div class="payment-badge">&#127477;&#127462; MTN MoMo</div>
+      <div class="payment-badge">&#128242; Moov Money</div>
+      <div class="payment-badge">&#128178; Celtiis Cash</div>
+      <div class="payment-badge">&#128179; Visa / MC</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section id="impact">
+  <div class="container reveal">
+    <div class="section-label">Impact</div>
+    <h2 class="section-title">D&eacute;j&agrave; en action.</h2>
+
+    <div class="counter-section">
+      <div class="counter-box">
+        <div class="counter-value" data-target="6">0</div>
+        <div class="counter-label">Modules OMS</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-value">24/7</div>
+        <div class="counter-label">Temps r&eacute;el</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-value">0%</div>
+        <div class="counter-label">Commission</div>
+      </div>
+      <div class="counter-box">
+        <div class="counter-value">~5min</div>
+        <div class="counter-label">Configuration</div>
+      </div>
+    </div>
+
+    <div class="tech-row">
+      <div class="tech-pill">React</div>
+      <div class="tech-pill">Vite</div>
+      <div class="tech-pill">Supabase</div>
+      <div class="tech-pill">Node.js</div>
+      <div class="tech-pill">Kkiapay</div>
+      <div class="tech-pill">Mobile Money APIs</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="fondateur">
+  <div class="container reveal">
+    <div class="section-label">Le fondateur</div>
+    <h2 class="section-title">Construit depuis le B&eacute;nin, pour l'Afrique.</h2>
+
+    <div class="about-card">
+      <div class="about-avatar">SH</div>
+      <div class="about-name">Souraka HAMIDA</div>
+      <div class="about-role">Founder &amp; CEO &mdash; Restafy</div>
+      <p class="about-bio">
+        17 ans, &eacute;tudiant en Digitalisation &amp; Data Science &agrave; S&egrave;me City Institute (SCITI). 
+        S&eacute;lectionn&eacute; au GCI World 2026 &mdash; University of Tokyo. 
+        Top 100 d&eacute;veloppeurs au B&eacute;nin.<br><br>
+        <em>&laquo; La technologie doit &ecirc;tre con&ccedil;ue pour la r&eacute;alit&eacute; africaine, pas import&eacute;e de l'ext&eacute;rieur. &raquo;</em>
+      </p>
+
+      <div class="about-tags">
+        <span class="about-tag">&#127463;&#127471; Cotonou</span>
+        <span class="about-tag">&#127891; SCITI</span>
+        <span class="about-tag">&#127471;&#127477; GCI Tokyo</span>
+        <span class="about-tag">&#127790; Data Science</span>
+        <span class="about-tag">&#128640; Entrepreneur</span>
+      </div>
+
+      <div class="social-links">
+        <a href="https://linkedin.com/in/hamida-souraka-9131263a2" target="_blank" class="social-link" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="https://github.com/Souraka229" target="_blank" class="social-link" aria-label="GitHub" title="GitHub">&lt;/&gt;</a>
+        <a href="https://restafy.shop" target="_blank" class="social-link" aria-label="Restafy" title="Restafy">R</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container reveal">
+    <div class="section-label">Pr&ecirc;t ?</div>
+    <h2 class="section-title">Digitalisez votre restaurant aujourd'hui.</h2>
+    <p class="section-desc" style="text-align: center;">
+      Rejoignez les restaurateurs qui pilotent leur activit&eacute; comme une entreprise structur&eacute;e.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="https://restafy.shop" target="_blank" class="cta-primary">
+        Cr&eacute;er mon compte gratuitement &rarr;
+      </a>
+      <a href="https://restafy.shop" target="_blank" class="cta-outline">
+        Voir la d&eacute;mo en direct
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-event">Matinales des Entreprises &bull; S&egrave;me City &bull; 2026</div>
+  <div class="footer-brand">restafy.shop</div>
+  <div class="footer-links">
+    <a href="https://restafy.shop" target="_blank">Site officiel</a>
+    <a href="https://linkedin.com/in/hamida-souraka-9131263a2" target="_blank">LinkedIn</a>
+    <a href="https://semecity.bj" target="_blank">S&egrave;me City</a>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => revealObserver.observe(el));
+
+// Counter animation
+function animateCounters() {
+  const counters = document.querySelectorAll('.counter-value[data-target]');
+  counters.forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    const duration = 1500;
+    const step = target / (duration / 16);
+    let current = 0;
+    
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        counter.textContent = target;
+        clearInterval(timer);
+      } else {
+        counter.textContent = Math.floor(current);
+      }
+    }, 16);
+  });
+}
+
+const counterSection = document.querySelector('.counter-section');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+      counterObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+if (counterSection) counterObserver.observe(counterSection);
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Add subtle parallax to orbs
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelectorAll('.orb').forEach((orb, i) => {
+    const speed = (i + 1) * 0.02;
+    orb.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+});
+</script>
+
+</body>
+</html>
